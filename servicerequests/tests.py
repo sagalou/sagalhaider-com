@@ -57,6 +57,25 @@ class TestCreateRequest:
         assert res.status_code == 400
         assert ServiceRequest.objects.count() == 0
 
+    def test_failed_captcha_rejects_request(self, client, monkeypatch):
+        """A failed captcha check is rejected without saving."""
+        monkeypatch.setattr(
+            "servicerequests.views.verify_captcha", lambda token, ip: False
+        )
+        res = client.post(
+            reverse("create-request"),
+            data=json.dumps({
+                "client_nom": "Jean Test",
+                "client_email": "jean@test.com",
+                "description_projet": "Restitution 3D d'un site",
+                "captcha_token": "bad-token",
+            }),
+            content_type="application/json",
+        )
+        assert res.status_code == 400
+        assert res.json()["error"] == "captcha failed"
+        assert ServiceRequest.objects.count() == 0
+
     def test_rate_limited_after_threshold(self, client, settings):
         """Submissions past the rate limit return 429."""
         settings.RATE_LIMIT_DEMANDES = "2/h"

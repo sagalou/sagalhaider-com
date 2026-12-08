@@ -28,6 +28,9 @@
         <div style="position:absolute;left:-9999px" aria-hidden="true">
           <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
         </div>
+        {# Captcha: Cloudflare Turnstile widget, checked server-side. #}
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmNHz0jsCS_rmd1"></div>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
         {# GDPR notice: what is collected, why, how long, and the user's rights. #}
         <p class="form-note"><span data-i18n="contact.rgpd">Vos données servent uniquement à traiter votre demande et sont conservées 3 ans après notre dernier échange. Vous pouvez demander leur suppression à contact@sagalhaider.com.</span> <a href="{% url 'privacy' %}" data-i18n="contact.rgpd.link">En savoir plus</a></p>
         <button type="submit" class="submit-btn" data-i18n="contact.form.send">Envoyer la demande &#8594;</button>
@@ -54,7 +57,8 @@ document.getElementById('request-form').addEventListener('submit', async functio
     client_email: document.getElementById('f-email').value,
     organisation: document.getElementById('f-org').value,
     description_projet: document.getElementById('f-msg').value,
-    website: document.getElementById('f-website').value
+    website: document.getElementById('f-website').value,
+    captcha_token: (document.querySelector('[name="cf-turnstile-response"]') || {}).value || ''
   };
 
   try {
@@ -80,6 +84,8 @@ document.getElementById('request-form').addEventListener('submit', async functio
     errorEl.textContent = t('contact.error.network');
     errorEl.style.display = 'block';
   }
+  // A captcha token works only once: get a fresh one for the next try.
+  if (window.turnstile) turnstile.reset();
 });
 </script>
 {% endblock %}

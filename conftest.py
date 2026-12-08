@@ -48,3 +48,15 @@ def otp_login():
         return device
 
     return _login
+
+
+@pytest.fixture(autouse=True)
+def disable_captcha(settings):
+    """Skip the Turnstile check in tests, so they never call Cloudflare."""
+    settings.TURNSTILE_SECRET_KEY = ""
+
+
+@pytest.fixture(autouse=True)
+def disable_llm(settings):
+    """Never call the real Anthropic API in tests (paid, external)."""
+    settings.ANTHROPIC_API_KEY = ""

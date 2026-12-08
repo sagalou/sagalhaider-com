@@ -269,3 +269,7 @@ ANTHROPIC_MODELS = {
 ANTHROPIC_MODEL = ANTHROPIC_MODELS.get(
     CHATBOT_MODEL_TIER, ANTHROPIC_MODELS["low"]
 )
+
+# --- Captcha: Cloudflare Turnstile on the public request form ---
+# Empty in dev/tests: verification is skipped. Set it in production.
+TURNSTILE_SECRET_KEY = os.environ.get("TURNSTILE_SECRET_KEY", "")

@@ -1,6 +1,8 @@
 """Views for the servicerequests app."""
 
 import json
+import urllib.parse
+import urllib.request
 from functools import wraps
 
 from django.conf import settings
@@ -14,6 +16,30 @@ from core.ratelimit import client_ip, is_rate_limited, parse_rate
 
 from .forms import ClientRequestForm
 from .models import RequestStep, ServiceRequest
+
+TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
+
+
+def verify_captcha(token, ip):
+    """Check a Turnstile token with Cloudflare.
+
+    Returns True when the check passes, or when no secret key is set
+    (dev and tests), so the form still works locally.
+    """
+    if not settings.TURNSTILE_SECRET_KEY:
+        return True
+    data = urllib.parse.urlencode({
+        "secret": settings.TURNSTILE_SECRET_KEY,
+        "response": token,
+        "remoteip": ip,
+    }).encode()
+    try:
+        with urllib.request.urlopen(
+            TURNSTILE_URL, data=data, timeout=5
+        ) as res:
+            return json.loads(res.read()).get("success", False)
+    except (OSError, ValueError):
+        return False
 
 
 def api_login_required(view):
@@ -49,6 +75,10 @@ def create_request(request):
         payload = json.loads(request.body or "{}")
     except json.JSONDecodeError:
         return JsonResponse({"error": "invalid JSON"}, status=400)
+
+    token = payload.get("captcha_token", "")
+    if not verify_captcha(token, client_ip(request)):
+        return JsonResponse({"error": "captcha failed"}, status=400)
 
     form = ClientRequestForm(data={
         "client_name": payload.get("client_nom", ""),
