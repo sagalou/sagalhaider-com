@@ -329,12 +329,12 @@ Object.assign(T.sw, {
 // Privacy page and GDPR notice translations.
 Object.assign(T.fr, {
   "footer.privacy": "Confidentialité",
-  "contact.rgpd": "Vos données servent uniquement à traiter votre demande et sont conservées 3 ans après notre dernier échange. Vous pouvez demander leur suppression à contact@sagalhaider.com.",
+  "contact.rgpd": "Vos données servent uniquement à traiter votre demande et sont conservées 3 ans après notre dernier échange. Vous pouvez demander leur suppression à haidersagallouise@gmail.com.",
   "contact.rgpd.link": "En savoir plus",
   "privacy.eye": "Données personnelles",
   "privacy.title": "Confidentialité",
   "privacy.who.h": "Responsable du traitement",
-  "privacy.who.p": "Sagal Haider, éditrice du site Restituo. Pour toute question sur vos données : contact@sagalhaider.com.",
+  "privacy.who.p": "Sagal Haider, éditrice du site Restituo. Pour toute question sur vos données : haidersagallouise@gmail.com.",
   "privacy.form.h": "Formulaire de demande",
   "privacy.form.p": "Quand vous envoyez une demande, je collecte votre nom, votre email, votre organisation (facultative) et la description de votre projet. Ces données servent uniquement à répondre à votre demande et à en assurer le suivi. Elles sont conservées 3 ans après notre dernier échange, puis supprimées.",
   "privacy.ip.h": "Adresse IP et sécurité",
@@ -344,17 +344,17 @@ Object.assign(T.fr, {
   "privacy.third.h": "Prestataires",
   "privacy.third.p": "Le site est hébergé sur un serveur privé virtuel et protégé par Cloudflare. Les emails sont envoyés via Gmail et les polices de caractères sont chargées depuis Google Fonts (Google). Aucune donnée n'est vendue ni utilisée à des fins publicitaires, et le site n'utilise pas de cookies de suivi.",
   "privacy.rights.h": "Vos droits",
-  "privacy.rights.p": "Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression en écrivant à contact@sagalhaider.com. Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (cnil.fr)."
+  "privacy.rights.p": "Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression en écrivant à haidersagallouise@gmail.com. Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (cnil.fr)."
 });
 
 Object.assign(T.en, {
   "footer.privacy": "Privacy",
-  "contact.rgpd": "Your data is used only to handle your request and is kept for 3 years after our last exchange. You can ask for it to be deleted at contact@sagalhaider.com.",
+  "contact.rgpd": "Your data is used only to handle your request and is kept for 3 years after our last exchange. You can ask for it to be deleted at haidersagallouise@gmail.com.",
   "contact.rgpd.link": "Learn more",
   "privacy.eye": "Personal data",
   "privacy.title": "Privacy",
   "privacy.who.h": "Data controller",
-  "privacy.who.p": "Sagal Haider, publisher of the Restituo website. For any question about your data: contact@sagalhaider.com.",
+  "privacy.who.p": "Sagal Haider, publisher of the Restituo website. For any question about your data: haidersagallouise@gmail.com.",
   "privacy.form.h": "Request form",
   "privacy.form.p": "When you send a request, I collect your name, your email, your organisation (optional) and your project description. This data is used only to answer and follow up on your request. It is kept for 3 years after our last exchange, then deleted.",
   "privacy.ip.h": "IP address and security",
@@ -364,17 +364,17 @@ Object.assign(T.en, {
   "privacy.third.h": "Service providers",
   "privacy.third.p": "The site is hosted on a virtual private server and protected by Cloudflare. Emails are sent through Gmail and fonts are loaded from Google Fonts (Google). No data is sold or used for advertising, and the site uses no tracking cookies.",
   "privacy.rights.h": "Your rights",
-  "privacy.rights.p": "You can request access to your data, its correction or its deletion by writing to contact@sagalhaider.com. If you believe your rights are not respected, you can file a complaint with the CNIL, the French data protection authority (cnil.fr)."
+  "privacy.rights.p": "You can request access to your data, its correction or its deletion by writing to haidersagallouise@gmail.com. If you believe your rights are not respected, you can file a complaint with the CNIL, the French data protection authority (cnil.fr)."
 });
 
 Object.assign(T.sw, {
   "footer.privacy": "Faragha",
-  "contact.rgpd": "Taarifa zako zinatumika tu kushughulikia ombi lako na huhifadhiwa kwa miaka 3 baada ya mawasiliano yetu ya mwisho. Unaweza kuomba zifutwe kupitia contact@sagalhaider.com.",
+  "contact.rgpd": "Taarifa zako zinatumika tu kushughulikia ombi lako na huhifadhiwa kwa miaka 3 baada ya mawasiliano yetu ya mwisho. Unaweza kuomba zifutwe kupitia haidersagallouise@gmail.com.",
   "contact.rgpd.link": "Soma zaidi",
   "privacy.eye": "Taarifa binafsi",
   "privacy.title": "Faragha",
   "privacy.who.h": "Mhusika wa uchakataji",
-  "privacy.who.p": "Sagal Haider, mchapishaji wa tovuti ya Restituo. Kwa swali lolote kuhusu taarifa zako: contact@sagalhaider.com.",
+  "privacy.who.p": "Sagal Haider, mchapishaji wa tovuti ya Restituo. Kwa swali lolote kuhusu taarifa zako: haidersagallouise@gmail.com.",
   "privacy.form.h": "Fomu ya ombi",
   "privacy.form.p": "Unapotuma ombi, ninakusanya jina lako, barua pepe yako, shirika lako (si lazima) na maelezo ya mradi wako. Taarifa hizi zinatumika tu kujibu na kufuatilia ombi lako. Huhifadhiwa kwa miaka 3 baada ya mawasiliano yetu ya mwisho, kisha hufutwa.",
   "privacy.ip.h": "Anwani ya IP na usalama",
@@ -384,5 +384,5 @@ Object.assign(T.sw, {
   "privacy.third.h": "Watoa huduma",
   "privacy.third.p": "Tovuti inahifadhiwa kwenye seva binafsi ya mtandaoni na kulindwa na Cloudflare. Barua pepe hutumwa kupitia Gmail na fonti hupakiwa kutoka Google Fonts (Google). Hakuna taarifa inayouzwa au kutumika kwa matangazo, na tovuti haitumii vidakuzi vya ufuatiliaji.",
   "privacy.rights.h": "Haki zako",
-  "privacy.rights.p": "Unaweza kuomba kupata taarifa zako, kuzirekebisha au kuzifuta kwa kuandika kwa contact@sagalhaider.com. Ukiona haki zako haziheshimiwi, unaweza kuwasilisha malalamiko kwa CNIL, mamlaka ya Ufaransa ya ulinzi wa taarifa (cnil.fr)."
+  "privacy.rights.p": "Unaweza kuomba kupata taarifa zako, kuzirekebisha au kuzifuta kwa kuandika kwa haidersagallouise@gmail.com. Ukiona haki zako haziheshimiwi, unaweza kuwasilisha malalamiko kwa CNIL, mamlaka ya Ufaransa ya ulinzi wa taarifa (cnil.fr)."
 });
